@@ -28,6 +28,7 @@ const Rps = require('./rps');
 const Schach = require('./schach');
 const MinispielParty = require('./minispielparty');
 const Durak = require('./durak');
+const Werwoerter = require('./werwoerter');
 
 const games = {
   pubquiz: PubQuiz,
@@ -58,6 +59,7 @@ const games = {
   schach: Schach,
   minispielparty: MinispielParty,
   durak: Durak,
+  werwoerter: Werwoerter,
 };
 
 // Platzhalter für die Startseite, bis die Spiele gebaut sind

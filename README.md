@@ -445,6 +445,17 @@ Kartenspiel für 2 bis 8 Spieler, ohne Teams. Jeder hält seine Karten verdeckt 
 
 Die Regeln prüft `npm test`.
 
+## So läuft Werwörter
+
+Ratespiel mit geheimen Rollen für 4 bis 12 Spieler (nach Werewords). Jede Runde ist ein anderer Spieler Bürgermeister, wählt auf dem Handy ein geheimes Wort und beantwortet die laut gestellten Fragen nur mit Marken: Ja, Nein, Vielleicht, ganz nah dran, weit daneben oder Richtig. Das Dorf muss das Wort erraten, bevor die Zeit (Standard 4 Minuten) oder die Ja-Nein-Marken ausgehen.
+
+- Heimlich kennen auch die Werwölfe (automatisch 1, ab 7 Spielern 2) und die Seherin das Wort. Der Bürgermeister hat zusätzlich selbst eine geheime Rolle.
+- Wird das Wort erraten, zeigen sich die Werwölfe und dürfen eine Minute lang die Seherin suchen. Treffen sie, gewinnen sie trotzdem.
+- Bleibt das Wort geheim, stimmen alle ab, wer ein Werwolf ist. Ist unter den meisten Stimmen ein Werwolf, gewinnt das Dorf.
+- Jeder auf der Gewinnerseite bekommt einen Punkt. Einstellbar: Runden, Schwierigkeit der Wörter, Zeit, Anzahl Werwölfe, Seherin an/aus, Ja-Nein-Marken, Wörter zur Auswahl.
+
+Die gut 400 Wörter in drei Stufen stehen in `server/games/werwoerter/words.json`. Die Regeln prüft `npm test`. Der Plan steht in [docs/plan-werwoerter.md](docs/plan-werwoerter.md).
+
 ## Aufbau
 
 ```
@@ -477,6 +488,7 @@ server/games/rps/            RPS (Schach mit Schere, Stein, Papier nach ICQ), Re
 server/games/schach/         Schach für 2–4 (klassisch und Kreuzbrett), Regelkern in rules.js
 server/games/minispielparty/ Minispiel Party (Ablauf und Punkte), Minispiele einzeln in minigames/, Brett in board.js und boards.js, Darstellung in public/js/minispielparty-games.js, -board.js und -teams.js
 server/games/durak/          Durak (Kartenspiel, mit Weiterschieben als Variante)
+server/games/werwoerter/     Werwörter (nach Werewords, Wortliste in words.json)
 test/                        Regeltests (npm test)
 server/spotify.js            Optionale Spotify-Suche
 server/deezer.js             30-Sekunden-Vorschauen über Deezer (Musikzeitreise)
