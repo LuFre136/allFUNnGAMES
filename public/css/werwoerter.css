@@ -1,0 +1,98 @@
+/* Werwörter: Nachtblau mit Mondlicht, Marken in eigenen Farben */
+
+.ww { --ww-moon: #e8e4c9; --ww-night: #0f1733; --ww-wolf: #f87171; --ww-seer: #a78bfa; --ww-village: #34d399; }
+
+.ww-who { display: inline-flex; align-items: center; gap: 6px; }
+
+.ww-banner { text-align: center; font-size: 1.15rem; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 12px; border-radius: 14px; background: linear-gradient(135deg, rgba(232, 228, 201, 0.08), transparent), var(--card); border: 2px solid var(--line); }
+.ww-banner.me { border-color: var(--pink); background: rgba(255, 95, 162, 0.15); font-weight: 800; animation: ww-pulse 1.6s ease-in-out infinite; }
+.ww-banner.hunt { border-color: var(--accent); }
+
+.ww-moon { font-size: 3.4rem; line-height: 1; filter: drop-shadow(0 0 18px rgba(232, 228, 201, 0.55)); }
+
+.ww-options { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.ww-option { font: inherit; font-family: 'Fredoka', sans-serif; font-size: 1.6rem; padding: 22px 12px; border-radius: 18px; border: 2px solid var(--pink); background: var(--card); color: var(--text); cursor: pointer; }
+.ww-option:hover { background: linear-gradient(rgba(255, 95, 162, 0.18), rgba(255, 95, 162, 0.18)), var(--card); }
+
+.ww-word { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px; border-radius: 18px; background: radial-gradient(circle at 50% 0%, rgba(232, 228, 201, 0.2), transparent 70%), var(--ww-night); border: 2px solid var(--ww-moon); }
+.ww-word b { font-family: 'Fredoka', sans-serif; font-size: clamp(2rem, 7vw, 3rem); color: var(--ww-moon); letter-spacing: 0.5px; overflow-wrap: anywhere; text-align: center; }
+.ww-word.compact { padding: 8px; }
+.ww-word.compact b { font-size: 1.8rem; }
+.ww-word.small-word { margin-top: 6px; width: 100%; }
+.ww-word.small-word b { font-size: 1.7rem; }
+
+.ww-secret { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; padding: 16px; border-radius: 18px; font: inherit; color: var(--text); text-align: center; cursor: pointer; background: var(--card); border: 2px dashed var(--line); }
+.ww-secret.covered { font-weight: 800; color: var(--muted); padding: 22px 16px; }
+.ww-role-icon { font-size: 3rem; line-height: 1; }
+.ww-role-name { font-family: 'Fredoka', sans-serif; font-size: 1.5rem; }
+.ww-secret.ww-role-werwolf { border: 2px solid var(--ww-wolf); background: linear-gradient(rgba(248, 113, 113, 0.14), rgba(248, 113, 113, 0.14)), var(--card); }
+.ww-secret.ww-role-seherin { border: 2px solid var(--ww-seer); background: linear-gradient(rgba(167, 139, 250, 0.16), rgba(167, 139, 250, 0.16)), var(--card); }
+.ww-secret.ww-role-dorf { border: 2px solid var(--ww-village); background: linear-gradient(rgba(52, 211, 153, 0.1), rgba(52, 211, 153, 0.1)), var(--card); }
+
+.ww-progress { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.ww-dot { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px 4px 4px; border-radius: 999px; background: var(--card); border: 2px solid var(--line); opacity: 0.6; }
+.ww-dot.done { opacity: 1; border-color: var(--good); }
+
+.ww-supply { display: inline-flex; gap: 12px; align-items: center; padding: 4px 12px; border-radius: 999px; background: var(--bg-2); border: 2px solid var(--line); font-size: 1.05rem; white-space: nowrap; }
+.ww-supply .used { opacity: 0.25; filter: grayscale(1); }
+
+.ww-board { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.ww-player { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 14px; background: var(--card); border: 2px solid var(--line); color: var(--text); font: inherit; text-align: left; min-height: 52px; }
+.ww-player.pickable { cursor: pointer; }
+.ww-player.pickable:hover { border-color: var(--pink); }
+.ww-player.on { border-color: var(--pink); background: linear-gradient(rgba(255, 95, 162, 0.22), rgba(255, 95, 162, 0.22)), var(--card); box-shadow: 0 0 0 2px var(--pink) inset; }
+.ww-pname { font-weight: 800; min-width: 70px; }
+.ww-toks { display: flex; flex-wrap: wrap; gap: 3px; flex: 1; justify-content: flex-end; }
+.ww-tok { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: 0.9rem; background: var(--bg-2); border: 2px solid var(--line); }
+.ww-tok.fresh { animation: ww-pop 0.5s ease; box-shadow: 0 0 0 3px var(--accent); }
+.ww-tok-ja { border-color: var(--good); }
+.ww-tok-nein { border-color: var(--bad); }
+.ww-tok-vielleicht { border-color: var(--accent); }
+.ww-tok-nah { border-color: #fb923c; }
+.ww-tok-weit { border-color: #60a5fa; }
+.ww-tok-richtig { border-color: var(--pink); }
+
+.ww-last { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 12px; border-radius: 18px; background: var(--bg-2); border: 2px solid var(--line); font-size: 1.3rem; text-align: center; }
+.ww-last-icon { font-size: 2.2rem; line-height: 1; }
+.ww-tv .ww-last { font-size: 2rem; padding: 20px; }
+.ww-tv .ww-last-icon { font-size: 3.4rem; }
+.ww-tv .ww-player { min-height: 64px; font-size: 1.15rem; }
+.ww-tv .ww-tok { width: 32px; height: 32px; font-size: 1.1rem; }
+
+.ww-gives { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; }
+.ww-give { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 8px; border-radius: 16px; font: inherit; font-weight: 800; font-size: 1.05rem; color: var(--text); background: var(--card); border: 3px solid var(--line); cursor: pointer; }
+.ww-give span { font-size: 1.5rem; line-height: 1; }
+.ww-give small { color: var(--muted); }
+.ww-give.wide { grid-column: 1 / -1; }
+.ww-give:disabled { opacity: 0.35; cursor: not-allowed; }
+.ww-give.ww-tok-ja { background: rgba(52, 211, 153, 0.15); }
+.ww-give.ww-tok-nein { background: rgba(248, 113, 113, 0.15); }
+.ww-give.ww-tok-richtig { background: rgba(255, 95, 162, 0.2); }
+.ww-give:not(:disabled):active { transform: scale(0.97); }
+
+.ww-outcome { display: grid; gap: 6px; justify-items: center; text-align: center; padding: 20px; border-radius: 20px; border: 3px solid var(--line); }
+.ww-outcome.wolf { border-color: var(--ww-wolf); background: radial-gradient(circle at 50% 0%, rgba(248, 113, 113, 0.3), transparent 70%), var(--card); }
+.ww-outcome.dorf { border-color: var(--ww-village); background: radial-gradient(circle at 50% 0%, rgba(52, 211, 153, 0.25), transparent 70%), var(--card); }
+.ww-outcome-icon { font-size: 3.6rem; line-height: 1; animation: ww-pop 0.6s ease; }
+.ww-outcome-title { font-family: 'Fredoka', sans-serif; font-size: 2rem; }
+
+.ww-roles { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.ww-rolecard { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 14px; background: var(--card); border: 2px solid var(--line); opacity: 0.75; }
+.ww-rolecard.won { opacity: 1; }
+.ww-rolecard.ww-role-werwolf { border-color: var(--ww-wolf); }
+.ww-rolecard.ww-role-seherin { border-color: var(--ww-seer); }
+.ww-rolemeta { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+.ww-plus { font-weight: 900; color: var(--accent); }
+
+@media (max-width: 700px) {
+  .ww-board { grid-template-columns: 1fr; }
+  .ww-board.compact { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .ww-board.compact .ww-player { flex-wrap: wrap; gap: 6px; padding: 6px 8px; min-height: 0; }
+  .ww-board.compact .ww-pname { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ww-board.compact .ww-toks { flex: 1 1 100%; justify-content: flex-start; }
+  .ww-board.compact .ww-tok { width: 22px; height: 22px; font-size: 0.75rem; }
+  .ww-supply { gap: 8px; font-size: 0.95rem; }
+}
+
+@keyframes ww-pop { 0% { transform: scale(0.7); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+@keyframes ww-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 95, 162, 0.4); } 50% { box-shadow: 0 0 0 6px rgba(255, 95, 162, 0); } }
