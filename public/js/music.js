@@ -35,6 +35,13 @@ const Music = (() => {
     return apiPromise;
   }
 
+  // Text auf der Abdeckung, null = Standardtext aus lobby.html
+  const cover = dock.querySelector('.cover');
+  const defaultCover = cover.textContent;
+  function setCover(text) {
+    cover.textContent = text || defaultCover;
+  }
+
   function setHint(text) {
     hint.textContent = text;
   }
@@ -130,5 +137,5 @@ const Music = (() => {
   });
   altButton.addEventListener('click', () => { if (altUrl) showPreview(altUrl); });
 
-  return { show, reveal, hide, loadApi };
+  return { show, reveal, hide, loadApi, setCover };
 })();

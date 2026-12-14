@@ -81,8 +81,16 @@
           </div>
         </div>
       </div>
+      <div>
+        <div class="small muted" style="font-weight:700;margin-bottom:6px">Wo läuft der Song?</div>
+        <div class="segmented">
+          <button data-action="mzPlayback" data-value="host" class="${g.playback !== 'all' ? 'on' : ''}">📺 Nur beim Host</button>
+          <button data-action="mzPlayback" data-value="all" class="${g.playback === 'all' ? 'on' : ''}">📱 Auf allen Geräten</button>
+        </div>
+        <div class="small muted" style="margin-top:6px">${g.playback === 'all' ? 'Jeder kann den Song auf seinem eigenen Handy abspielen, praktisch z. B. per Videoanruf oder mit Kopfhörern. Titel und Cover bleiben bis zur Auflösung verdeckt.' : 'Der Song läuft nur auf dem Gerät des Hosts, alle hören gemeinsam zu.'}</div>
+      </div>
       <div class="small muted">${meta.totalSongs} Songs. ${meta.spotifySongs} davon laufen über Spotify (mit Spotify-Login im Browser der ganze Song), die übrigen als 30-Sekunden-Vorschau über Deezer.</div>
-      <div class="small muted">So geht's: Jeder startet mit einer offenen Karte. Wer dran ist, hört einen Song (er läuft verdeckt auf dem Gerät des Hosts) und legt die Karte an die Stelle seiner Zeitleiste, an die das Erscheinungsjahr passt. Stimmt die Stelle, darf er die Karte behalten. Wer zuerst ${g.targetCards} Karten hat, gewinnt.${g.chips ? ` Mit Chips: Jeder startet mit ${meta.startChips}. Wer Interpret und Titel richtig nennt, bekommt einen dazu (höchstens ${meta.maxChips}). Ein Chip überspringt einen Song oder setzt auf eine andere Stelle, wenn ihr glaubt, dass der Aktive falsch liegt: Liegt ihr richtig, bekommt ihr die Karte. Für ${meta.buyCost} Chips gibt es die Karte geschenkt.` : ''}</div>
+      <div class="small muted">So geht's: Jeder startet mit einer offenen Karte. Wer dran ist, hört einen Song (er läuft verdeckt ${g.playback === 'all' ? 'auf jedem Gerät' : 'auf dem Gerät des Hosts'}) und legt die Karte an die Stelle seiner Zeitleiste, an die das Erscheinungsjahr passt. Stimmt die Stelle, darf er die Karte behalten. Wer zuerst ${g.targetCards} Karten hat, gewinnt.${g.chips ? ` Mit Chips: Jeder startet mit ${meta.startChips}. Wer Interpret und Titel richtig nennt, bekommt einen dazu (höchstens ${meta.maxChips}). Ein Chip überspringt einen Song oder setzt auf eine andere Stelle, wenn ihr glaubt, dass der Aktive falsch liegt: Liegt ihr richtig, bekommt ihr die Karte. Für ${meta.buyCost} Chips gibt es die Karte geschenkt.` : ''}</div>
     </div>`;
   }
 
@@ -148,7 +156,7 @@
     const unit = unitByKey(R, R.activeKey);
     if (!R.isMyTurn) {
       return `<div class="stack">
-        <div class="music-card"><div class="note">🎵</div><h3 style="margin:8px 0 4px">${esc(unitName(R, R.activeKey))} ordnet ein …</h3><div>Der Song läuft beim Host.</div></div>
+        <div class="music-card"><div class="note">🎵</div><h3 style="margin:8px 0 4px">${esc(unitName(R, R.activeKey))} ordnet ein …</h3><div>${R.playback === 'all' ? 'Spiel den Song oben ab und hör mit.' : 'Der Song läuft beim Host.'}</div></div>
         ${viewTimeline(R, 'view')}
       </div>`;
     }
@@ -254,16 +262,19 @@
       ${R.phase === 'challenge' ? '<button class="btn pink" data-action="reveal">Aufdecken</button>' : ''}`;
   }
 
-  // Nur auf dem Gerät des Hosts: Song bis zur Auflösung verdeckt abspielen
+  // Beim Host (oder bei „Auf allen Geräten“ bei jedem): Song bis zur Auflösung verdeckt abspielen
   function music(R) {
     if (!R || R.phase === 'final') return null;
-    return { trackId: R.trackId || null, revealed: R.phase === 'reveal', previewUrl: R.previewUrl || null };
+    if (!S.me.isHost && R.playback !== 'all') return null;
+    const cover = R.playback === 'all' ? '🎵 Song ist verdeckt – Titel und Cover kommen bei der Auflösung' : null;
+    return { trackId: R.trackId || null, revealed: R.phase === 'reveal', previewUrl: R.previewUrl || null, cover };
   }
 
   gameViews.musikzeitreise = { settings: viewSettings, view, hostbar, music };
 
   Object.assign(actions, {
     mzTeamMode: (el) => sendHost('settings', { game: { teamMode: el.dataset.value === '1' } }),
+    mzPlayback: (el) => sendHost('settings', { game: { playback: el.dataset.value } }),
     mzChips: (el) => sendHost('settings', { game: { chips: el.dataset.value === '1' } }),
     mzPlace: (el) => act('place', { slot: Number(el.dataset.slot) }),
     mzChallenge: (el) => { if (confirm('Für 1 Chip Einspruch an dieser Stelle erheben?')) act('challenge', { slot: Number(el.dataset.slot) }); },

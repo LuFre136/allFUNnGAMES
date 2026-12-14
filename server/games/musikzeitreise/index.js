@@ -89,7 +89,7 @@ class Musikzeitreise {
   }
 
   static defaultSettings() {
-    return { targetCards: 10, teamMode: false, chips: true };
+    return { targetCards: 10, teamMode: false, chips: true, playback: 'host' };
   }
 
   static sanitizeSettings(current, patch) {
@@ -100,6 +100,7 @@ class Musikzeitreise {
     }
     if (patch.teamMode !== undefined) next.teamMode = Boolean(patch.teamMode);
     if (patch.chips !== undefined) next.chips = Boolean(patch.chips);
+    if (patch.playback !== undefined) next.playback = patch.playback === 'all' ? 'all' : 'host';
     return next;
   }
 
@@ -396,8 +397,9 @@ class Musikzeitreise {
       notice: this.notice,
       serverNow: Date.now(),
     };
-    // Nur das Gerät des Hosts spielt die Musik
-    if (viewer.isHost && this.song && this.phase !== 'final') {
+    // Wo der Song läuft: nur beim Host oder (Einstellung „Auf allen Geräten“) bei jedem
+    view.playback = this.settings.playback === 'all' ? 'all' : 'host';
+    if ((viewer.isHost || view.playback === 'all') && this.song && this.phase !== 'final') {
       view.trackId = spotify.trackIdFor(this.song);
       // Die Adresse ändert sich mit jedem Song, damit der Player neu lädt
       view.previewUrl = `/api/song-preview/${this.lobby.code}?n=${this.deck.length}`;
