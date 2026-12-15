@@ -769,11 +769,14 @@ function render() {
 function syncMusic() {
   const R = S?.round;
   // Spiele mit eigener Ansicht (z. B. Musikzeitreise) sagen selbst, welcher Song läuft
-  const custom = S?.me.isHost && S.phase === 'playing' ? customGame()?.music?.(R) : null;
+  // Das Spiel entscheidet auch, ob der Song nur beim Host oder auf allen Geräten läuft
+  const custom = S?.phase === 'playing' ? customGame()?.music?.(R) : null;
   if (custom) {
+    Music.setCover(custom.cover);
     Music.show(custom.trackId, custom.revealed, custom.previewUrl);
     return;
   }
+  Music.setCover(null);
   if (!S?.me.isHost || S.phase !== 'playing' || !R?.question || R.phase === 'final' || !R.question.type.startsWith('music')) {
     Music.hide();
     return;

@@ -116,3 +116,18 @@ test('alle Songs sind im Stapel, der Host bekommt eine Vorschau-Adresse', () => 
   assert.strictEqual(h.view(guest).previewUrl, undefined);
   assert.strictEqual(h.currentSong(), h.song);
 });
+
+test('Song abspielen: nur beim Host oder auf allen Geräten', () => {
+  assert.strictEqual(Musikzeitreise.defaultSettings().playback, 'host');
+  assert.strictEqual(Musikzeitreise.sanitizeSettings({ playback: 'host' }, { playback: 'all' }).playback, 'all');
+  assert.strictEqual(Musikzeitreise.sanitizeSettings({ playback: 'all' }, { playback: 'quatsch' }).playback, 'host');
+  const { h, lobby } = setup(3);
+  lobby.code = 'ABCD';
+  const host = lobby.players.get('p1');
+  const guest = [...lobby.players.values()].find((p) => !p.isHost);
+  assert.ok(h.view(host).previewUrl);
+  assert.strictEqual(h.view(guest).previewUrl, undefined);
+  lobby.settings.game.playback = 'all';
+  assert.ok(h.view(guest).previewUrl);
+  assert.strictEqual(h.view(guest).playback, 'all');
+});
